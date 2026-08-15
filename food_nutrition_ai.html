@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Nutrition AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+.container{max-width:720px;margin:auto;padding:22px 16px}
+header{text-align:center;padding:18px 0 12px}
+.logo{font-size:44px}.title{font-size:30px;font-weight:800;margin:8px 0}
+.sub{color:#687386;line-height:1.5}
+.card{background:#fff;border-radius:22px;padding:20px;margin-top:18px;box-shadow:0 8px 30px #18233a12}
+.upload{border:2px dashed #b8c1d1;border-radius:18px;padding:30px 16px;text-align:center;cursor:pointer}
+.upload:hover{background:#fafbfe}
+.upload input{display:none}
+.preview{width:100%;max-height:330px;object-fit:contain;border-radius:16px;margin-top:16px;display:none}
+button{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;background:#172033;color:white;margin-top:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{text-align:center;color:#667085;margin-top:14px;display:none}
+.result{display:none}
+.foodname{font-size:24px;font-weight:800;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{padding:16px;border-radius:16px;background:#f7f8fb}
+.stat b{display:block;font-size:23px;margin-top:6px}
+.note{font-size:13px;color:#70798a;line-height:1.5;margin-top:16px}
+.error{color:#b42318;background:#fff0f0;padding:12px;border-radius:12px;display:none;margin-top:12px}
+@media(max-width:480px){.title{font-size:26px}.card{padding:16px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">🍎</div>
+  <div class="title">Food Nutrition AI</div>
+  <div class="sub">Upload a food image and get an estimated nutrition breakdown.</div>
+</header>
+
+<div class="card">
+  <label class="upload" for="imageInput">
+    <div style="font-size:38px">📷</div>
+    <h3>Upload Food Image</h3>
+    <p class="sub">Tap here to choose a photo from your phone</p>
+    <input id="imageInput" type="file" accept="image/*">
+  </label>
+  <img id="preview" class="preview" alt="Food preview">
+  <button id="analyzeBtn" disabled>Analyze Nutrition</button>
+  <div id="status" class="status">Analyzing image…</div>
+  <div id="error" class="error"></div>
+</div>
+
+<div id="result" class="card result">
+  <div id="foodName" class="foodname">Nutrition Result</div>
+  <div class="grid">
+    <div class="stat">🔥 Calories<b id="calories">—</b></div>
+    <div class="stat">💪 Protein<b id="protein">—</b></div>
+    <div class="stat">🥛 Calcium<b id="calcium">—</b></div>
+    <div class="stat">🍞 Carbohydrates<b id="carbs">—</b></div>
+    <div class="stat">🥑 Fat<b id="fat">—</b></div>
+    <div class="stat">🌾 Fiber<b id="fiber">—</b></div>
+  </div>
+  <div class="note">
+    Values are estimates. Nutrition depends on ingredients, recipe, portion size, and preparation.
+    For accurate results, provide the serving size and use a verified nutrition database.
+  </div>
+</div>
+</div>
+
+<script>
+const input=document.getElementById('imageInput');
+const preview=document.getElementById('preview');
+const analyze=document.getElementById('analyzeBtn');
+const result=document.getElementById('result');
+const status=document.getElementById('status');
+const error=document.getElementById('error');
+
+input.addEventListener('change',()=>{
+  const file=input.files[0];
+  if(!file)return;
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+  analyze.disabled=false;
+  result.style.display='none';
+  error.style.display='none';
+});
+
+analyze.addEventListener('click',()=>{
+  /*
+    IMPORTANT:
+    A normal HTML file cannot reliably identify food and calculate nutrition
+    from an image by itself. Connect this button to an AI vision API/backend.
+
+    Example API response expected:
+    {
+      "food":"Chicken rice bowl",
+      "calories":"520 kcal",
+      "protein":"31 g",
+      "calcium":"95 mg",
+      "carbs":"58 g",
+      "fat":"17 g",
+      "fiber":"4 g"
+    }
+
+    Replace the demo section below with your secure API call.
+    Never put a private API key directly in this HTML file.
+  */
+
+  status.style.display='block';
+  status.textContent='Analyzing image…';
+  analyze.disabled=true;
+  error.style.display='none';
+
+  // Demo result so the UI can be tested without an API.
+  setTimeout(()=>{
+    document.getElementById('foodName').textContent='Demo: Food detected';
+    document.getElementById('calories').textContent='520 kcal';
+    document.getElementById('protein').textContent='31 g';
+    document.getElementById('calcium').textContent='95 mg';
+    document.getElementById('carbs').textContent='58 g';
+    document.getElementById('fat').textContent='17 g';
+    document.getElementById('fiber').textContent='4 g';
+    result.style.display='block';
+    status.style.display='none';
+    analyze.disabled=false;
+  },1200);
+});
+</script>
+</body>
+</html>
